@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trivia Big Bang Theory</title>
+
+<style>
+
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background:#1c2533;
+    color:white;
+}
+
+.container{
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+h1{
+    text-align:center;
+    color:#ffd54f;
+}
+
+.card{
+    background:#2f3f55;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+}
+
+.question{
+    font-size:20px;
+    margin-bottom:20px;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin:8px 0;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    background:#3f5873;
+    color:white;
+}
+
+button:active{
+    background:#6a90bf;
+}
+
+.progress{
+    text-align:center;
+    margin-top:10px;
+    opacity:0.8;
+}
+
+.result{
+    text-align:center;
+}
+
+.score{
+    font-size:32px;
+    color:#ffd54f;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h1>🧠 Trivia Geek</h1>
+
+<div class="card" id="quiz">
+
+<div id="question" class="question"></div>
+
+<div id="answers"></div>
+
+<div id="progress" class="progress"></div>
+
+</div>
+
+<div class="card result" id="result" style="display:none;">
+
+<p>Tu puntuación</p>
+
+<div class="score" id="score"></div>
+
+<p style="margin-top:20px;font-size:20px;">
+Tome sus vitaminas mi amor ❤️
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+const quiz = [
+
+{
+q:"¿Cuál es la profesión de Sheldon?",
+a:["Físico teórico","Ingeniero","Astrónomo","Programador"],
+correct:0
+},
+
+{
+q:"¿En qué universidad trabajan Sheldon y Leonard?",
+a:["MIT","Caltech","Stanford","Harvard"],
+correct:1
+},
+
+{
+q:"¿Cuál es la famosa frase de Sheldon?",
+a:["Eureka","Bazinga","Boom","Genial"],
+correct:1
+},
+
+{
+q:"¿Cómo se llama la canción que Sheldon canta cuando alguien está enfermo?",
+a:["Soft Kitty","Little Cat","Warm Cat","Happy Kitty"],
+correct:0
+},
+
+{
+q:"¿Quién vive enfrente de Sheldon y Leonard?",
+a:["Amy","Bernadette","Penny","Emily"],
+correct:2
+}
+
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion(){
+
+let q = quiz[current];
+
+document.getElementById("question").innerText = q.q;
+
+document.getElementById("progress").innerText =
+"Pregunta " + (current+1) + " de " + quiz.length;
+
+let answersDiv = document.getElementById("answers");
+answersDiv.innerHTML = "";
+
+q.a.forEach((ans,i)=>{
+
+let btn = document.createElement("button");
+btn.innerText = ans;
+
+btn.onclick = function(){
+
+if(i === q.correct){
+score++;
+}
+
+current++;
+
+if(current < quiz.length){
+loadQuestion();
+}else{
+showResult();
+}
+
+};
+
+answersDiv.appendChild(btn);
+
+});
+
+}
+
+function showResult(){
+
+document.getElementById("quiz").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("score").innerText =
+score + " / " + quiz.length;
+
+}
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
